@@ -1,0 +1,26 @@
+.dashboard-container {
+  background-color: #f8f9fa;
+  min-height: 70vh;
+}
+
+.entry-item {
+  transition: all 0.3s ease;
+}
+
+.entry-item:hover {
+  background-color: #f8f9fa;
+  transform: translateX(5px);
+}
+
+.card {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.progress {
+  border-radius: 10px;
+}
+
+.progress-bar {
+  border-radius: 10px;
+}
