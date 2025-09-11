@@ -1,59 +1,61 @@
-# Dairy
+# 🍂 Autumn dear-diary  
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
+Autumn dear-diary is a calming and interactive web application where users can **write, read, and reflect on their diaries**.  
+The app also allows users to **set their mood**, making journaling a more personalized and mindful experience.  
 
-## Development server
+This project is focused on **frontend development** using **Angular** and **Bootstrap**, combined with smooth animations and a calming UI theme.  
 
-To start a local development server, run:
+---
 
+## ✨ Features
+- 📝 Write your diary entries in a beautiful and minimal interface.  
+- 📖 Read and revisit saved diary notes.  
+- 😊 Set your mood to match your thoughts and feelings.  
+- 🎨 Smooth animations and calming autumn-inspired UI.  
+- 💻 Built entirely with **Angular** + **Bootstrap** (frontend only, no backend).  
+
+---
+
+## 🛠️ Tech Stack
+- **Framework:** Angular  
+- **Styling:** Bootstrap + Custom CSS Animations  
+- **Tools:** Angular CLI, Git, VS Code  
+
+---
+
+## 📂 Project Structure
+src/
+┣ app/
+┃ ┣ components/ # Diary, Mood, Reader components
+┃ ┣ app.module.ts # Root module
+┃ ┣ app.component.* # Main component
+┣ assets/ # Images, icons, and static files
+┣ environments/ # Environment configs
+┣ index.html # Main HTML file
+┣ main.ts # Entry point
+
+yaml
+Copy code
+
+---
+
+## ⚡ Installation & Setup
+
+Clone the repository:
 ```bash
+git clone https://github.com/your-username/autumn-dear-diary.git
+cd autumn-dear-diary
+Install dependencies:
+
+bash
+Copy code
+npm install
+Run the development server:
+
+bash
+Copy code
 ng serve
-```
+Open your browser and visit:
+👉 http://localhost:4200/
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+📸 Screenshots
