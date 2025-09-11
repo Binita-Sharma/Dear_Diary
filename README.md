@@ -1,3 +1,8 @@
+#live demo: 
+velvety-gaufre-475609.netlify.app
+https://autumn-dear-diary.netlify.app
+
+
 # 🍂 Autumn dear-diary  
 
 Autumn dear-diary is a calming and interactive web application where users can **write, read, and reflect on their diaries**.  
