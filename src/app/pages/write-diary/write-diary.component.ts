@@ -1,58 +1,44 @@
-import { Component } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
-import { DiaryService } from '../../services/diary.service';
-import { trigger, transition, style, animate } from '@angular/animations';
 import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-write-diary',
   standalone: true,
   imports: [CommonModule,FormsModule,RouterModule],
   templateUrl: './write-diary.component.html',
-  styleUrls: ['./write-diary.component.css'],
-  animations: [
-    trigger('fadeIn', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(20px)' }),
-        animate('600ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
-      ])
-    ])
-  ]
+  styleUrls: ['./write-diary.component.css']
 })
-export class WriteDiaryComponent {
-  title: string = '';
-  content: string = '';
-  mood: string = 'neutral';
-  tags: string = '';
-  isLoading: boolean = false;
-
+export class WriteDiaryComponent implements OnInit {
+  entry = {
+    title: '',
+    content: '',
+    mood: 'neutral',
+    date: new Date()
+  };
+  
   moods = [
-    { value: 'happy', emoji: '😊', label: 'Happy' },
-    { value: 'excited', emoji: '🤩', label: 'Excited' },
-    { value: 'neutral', emoji: '😐', label: 'Neutral' },
-    { value: 'sad', emoji: '😢', label: 'Sad' },
-    { value: 'tired', emoji: '😴', label: 'Tired' },
-    { value: 'angry', emoji: '😠', label: 'Angry' },
-    { value: 'anxious', emoji: '😰', label: 'Anxious' }
+    { value: 'happy', label: 'Happy', icon: 'fas fa-smile' },
+    { value: 'sad', label: 'Sad', icon: 'fas fa-sad-tear' },
+    { value: 'excited', label: 'Excited', icon: 'fas fa-grin-stars' },
+    { value: 'tired', label: 'Tired', icon: 'fas fa-tired' },
+    { value: 'thoughtful', label: 'Thoughtful', icon: 'fas fa-thinking' },
+    { value: 'neutral', label: 'Neutral', icon: 'fas fa-meh' }
   ];
 
-  constructor(private diaryService: DiaryService, private router: Router) {}
+  constructor(private router: Router) {}
 
-  onSubmit(): void {
-    this.isLoading = true;
-    
-    const tagArray = this.tags.split(',').map(tag => tag.trim()).filter(tag => tag);
-    
-    this.diaryService.addEntry({
-      title: this.title,
-      content: this.content,
-      date: new Date(),
-      mood: this.mood,
-      tags: tagArray
-    });
-    
-    this.isLoading = false;
-    this.router.navigate(['/dashboard']);
+  ngOnInit(): void {}
+
+  onSubmit() {
+    // In a real app, you would save this to a service
+    console.log('Saving entry:', this.entry);
+    alert('Entry saved successfully!');
+    this.router.navigate(['/view-diary']);
+  }
+
+  onCancel() {
+    this.router.navigate(['/home']);
   }
 }

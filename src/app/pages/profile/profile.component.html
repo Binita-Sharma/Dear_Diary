@@ -1,0 +1,113 @@
+<div class="profile-container py-5">
+  <div class="container">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-lg-4 mb-4 mb-lg-0">
+        <div class="card shadow-sm">
+          <div class="card-body text-center p-4">
+            <div class="avatar mb-3">
+              <i class="fas fa-user-circle fa-5x text-primary"></i>
+            </div>
+            <h3 class="mb-1">{{editing ? editedUser.name : user.name}}</h3>
+            <p class="text-muted mb-3">{{user.email}}</p>
+            <p class="mb-3">{{editing ? editedUser.bio : user.bio}}</p>
+            <div class="d-grid">
+              <button class="btn btn-outline-primary" (click)="toggleEdit()">
+                <i class="fas fa-edit me-2"></i>
+                {{editing ? 'Cancel Editing' : 'Edit Profile'}}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mt-4">
+          <div class="card-body p-4">
+            <h5 class="card-title mb-3">Account Info</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <span><i class="fas fa-calendar-plus me-2"></i>Member since</span>
+                <span>{{getJoinDate()}}</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <span><i class="fas fa-book me-2"></i>Total entries</span>
+                <span class="badge bg-primary rounded-pill">{{user.entriesCount}}</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <span><i class="fas fa-clock me-2"></i>Last entry</span>
+                <span>{{user.lastEntry | date:'mediumDate'}}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h5 class="card-title mb-4">Profile Information</h5>
+            
+            <form *ngIf="editing; else viewMode">
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label for="name" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="name" 
+                         [(ngModel)]="editedUser.name" name="name">
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" 
+                         [(ngModel)]="editedUser.email" name="email">
+                </div>
+              </div>
+              
+              <div class="mb-4">
+                <label for="bio" class="form-label">Bio</label>
+                <textarea class="form-control" id="bio" rows="4" 
+                          [(ngModel)]="editedUser.bio" name="bio"></textarea>
+              </div>
+              
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-primary" (click)="saveProfile()">Save Changes</button>
+                <button type="button" class="btn btn-outline-secondary" (click)="cancelEdit()">Cancel</button>
+              </div>
+            </form>
+            
+            <ng-template #viewMode>
+              <div class="row">
+                <div class="col-sm-6 mb-3">
+                  <strong>Name</strong>
+                  <p class="text-muted">{{user.name}}</p>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <strong>Email</strong>
+                  <p class="text-muted">{{user.email}}</p>
+                </div>
+              </div>
+              <div class="mb-3">
+                <strong>Bio</strong>
+                <p class="text-muted">{{user.bio}}</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <h5 class="mb-3">Your Writing Statistics</h5>
+        <div class="row">
+          <div class="col-sm-6 col-md-3 mb-3" *ngFor="let stat of stats">
+            <div class="card text-center h-100">
+              <div class="card-body">
+                <div class="stat-icon mb-2">
+                  <i class="{{stat.icon}} fa-2x text-primary"></i>
+                </div>
+                <h4 class="card-title">{{stat.value}}</h4>
+                <p class="card-text text-muted">{{stat.label}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

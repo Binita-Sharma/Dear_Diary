@@ -1,68 +1,82 @@
-<section class="hero-section bg-gradient-primary text-white py-5">
-  <div class="container py-5">
-    <div class="row align-items-center py-5" @fadeIn>
-      <div class="col-lg-6">
-        <h1 class="display-4 fw-bold mb-4">Your Personal Digital Diary</h1>
-        <p class="lead mb-4">Capture your thoughts, track your moods, and preserve your memories in a secure, beautiful space designed for reflection.</p>
-        <div class="d-flex gap-3 flex-wrap">
-          <a routerLink="/register" class="btn btn-light btn-lg px-4 py-2 rounded-pill fw-bold">
-            Get Started <i class="fas fa-arrow-right ms-2"></i>
-          </a>
-          <a routerLink="/login" class="btn btn-outline-light btn-lg px-4 py-2 rounded-pill">
-            Sign In
-          </a>
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center min-vh-75">
+        <div class="col-lg-6">
+          <h1 class="display-3 fw-bold mb-4">Autumn Reflections</h1>
+          <p class="lead mb-4">Capture your thoughts and memories in your personal digital diary. Embrace the changing seasons of your life.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <button class="btn btn-primary btn-lg" routerLink="/write-diary">
+              <i class="fas fa-feather-alt me-2"></i>Write New Entry
+            </button>
+            <button class="btn btn-outline-primary btn-lg" routerLink="/view-diary">
+              <i class="fas fa-book-open me-2"></i>Read Past Entries
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <img src="assets/autumn-diary.svg" alt="Autumn Diary" class="img-fluid hero-image" *ngIf="!isMobile">
         </div>
       </div>
-      <div class="col-lg-6 text-center">
-        <img src="assets/diary-illustration.svg" alt="Diary Illustration" class="img-fluid" >
-      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="features-section py-5 bg-light">
-  <div class="container py-5">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold mb-3">Why Choose Our Diary App?</h2>
-      <p class="text-muted lead">Designed with care for your personal journey</p>
-    </div>
-    
-    <div class="row" @stagger>
-      <div class="col-md-4 mb-4 stagger-item">
-        <div class="card h-100 border-0 shadow-sm hover-lift">
-          <div class="card-body text-center p-4">
-            <div class="feature-icon bg-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
-              <i class="fas fa-lock text-white fa-2x"></i>
+  <!-- Features Section -->
+  <section class="features-section py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Why Choose Autumn Diary?</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4" *ngFor="let feature of features">
+          <div class="feature-card card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+              <div class="feature-icon mb-3">
+                <i class="{{feature.icon}}"></i>
+              </div>
+              <h3 class="h4">{{feature.title}}</h3>
+              <p class="text-muted">{{feature.description}}</p>
             </div>
-            <h4 class="fw-bold">Private & Secure</h4>
-            <p class="text-muted">Your entries are yours alone. We use secure storage to keep your thoughts private.</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-4 mb-4 stagger-item">
-        <div class="card h-100 border-0 shadow-sm hover-lift">
-          <div class="card-body text-center p-4">
-            <div class="feature-icon bg-success rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
-              <i class="fas fa-smile-beam text-white fa-2x"></i>
-            </div>
-            <h4 class="fw-bold">Mood Tracking</h4>
-            <p class="text-muted">Track your emotions with our mood emoji system to visualize your emotional journey.</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-4 mb-4 stagger-item">
-        <div class="card h-100 border-0 shadow-sm hover-lift">
-          <div class="card-body text-center p-4">
-            <div class="feature-icon bg-info rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
-              <i class="fas fa-calendar-alt text-white fa-2x"></i>
-            </div>
-            <h4 class="fw-bold">Calendar View</h4>
-            <p class="text-muted">Browse your entries through an intuitive calendar interface to revisit special moments.</p>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- Recent Entries Section -->
+  <section class="recent-entries py-5 bg-light" *ngIf="recentEntries.length > 0">
+    <div class="container">
+      <h2 class="text-center mb-5">Your Recent Entries</h2>
+      <div class="row">
+        <div class="col-lg-6 mb-4" *ngFor="let entry of recentEntries">
+          <div class="entry-card card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h5 mb-0">{{entry.title}}</h3>
+                <span class="badge bg-secondary">{{entry.mood}}</span>
+              </div>
+              <p class="text-muted small">{{entry.date | date:'mediumDate'}}</p>
+              <p class="entry-preview">{{entry.content | slice:0:150}}...</p>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+              <button class="btn btn-sm btn-outline-primary" [routerLink]="['/view-diary', entry.id]">Read More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <button class="btn btn-primary" routerLink="/view-diary">View All Entries</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section py-5">
+    <div class="container text-center">
+      <h2 class="mb-4">Start Your Journaling Journey Today</h2>
+      <p class="lead mb-4">Join thousands of others who are documenting their lives with our beautiful autumn-themed diary.</p>
+      <button class="btn btn-primary btn-lg" routerLink="/write-diary">
+        <i class="fas fa-feather-alt me-2"></i>Begin Writing
+      </button>
+    </div>
+  </section>
+</div>

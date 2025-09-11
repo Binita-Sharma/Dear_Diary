@@ -1,31 +1,44 @@
 .write-container {
-  background-color: #f8f9fa;
-  min-height: 70vh;
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.03) 0%, rgba(245, 245, 220, 0.1) 100%);
+  min-height: calc(100vh - 80px);
 }
 
 .card {
-  border-radius: 15px;
-  overflow: hidden;
+  border: 1px solid rgba(139, 69, 19, 0.1);
+  border-radius: 12px;
 }
 
-.form-control {
-  border-radius: 10px;
-  padding: 12px 20px;
-  border: 2px solid #e9ecef;
-  transition: all 0.3s;
+.form-control, .form-select {
+  border: 1px solid rgba(139, 69, 19, 0.2);
+  border-radius: 8px;
+  padding: 0.75rem;
+  transition: all 0.3s ease;
 }
 
-.form-control:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
-}
-
-textarea.form-control {
-  min-height: 200px;
-  resize: vertical;
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-brown);
+  box-shadow: 0 0 0 0.25rem rgba(139, 69, 19, 0.25);
 }
 
 .form-check-input:checked {
-  background-color: #667eea;
-  border-color: #667eea;
+  background-color: var(--primary-brown);
+  border-color: var(--primary-brown);
+}
+
+.form-check-label {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(139, 69, 19, 0.2);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.form-check-input:checked + .form-check-label {
+  background-color: rgba(139, 69, 19, 0.1);
+  border-color: var(--primary-brown);
+}
+
+textarea.form-control {
+  min-height: 300px;
+  resize: vertical;
 }

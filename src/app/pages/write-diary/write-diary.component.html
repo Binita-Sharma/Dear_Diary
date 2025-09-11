@@ -1,78 +1,51 @@
 <div class="write-container py-5">
   <div class="container">
     <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <div class="card border-0 shadow rounded-3 overflow-hidden" @fadeIn>
-          <div class="card-header bg-primary text-white py-4">
-            <h2 class="mb-0 fw-bold"><i class="fas fa-pen me-2"></i> Write New Entry</h2>
-          </div>
+      <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="mb-0">Write New Entry</h2>
+          <button class="btn btn-outline-secondary" routerLink="/view-diary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Entries
+          </button>
+        </div>
+
+        <div class="card shadow-sm">
           <div class="card-body p-4">
-            <form (ngSubmit)="onSubmit()" #diaryForm="ngForm">
+            <form (ngSubmit)="onSubmit()">
               <div class="mb-4">
-                <label for="title" class="form-label fw-bold">Title</label>
-                <input 
-                  type="text" 
-                  class="form-control form-control-lg" 
-                  id="title" 
-                  name="title"
-                  [(ngModel)]="title"
-                  required
-                  placeholder="What's on your mind today?">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" class="form-control" id="title" 
+                       [(ngModel)]="entry.title" name="title" 
+                       placeholder="Give your entry a title" required>
               </div>
 
               <div class="mb-4">
-                <label for="content" class="form-label fw-bold">Your Thoughts</label>
-                <textarea 
-                  class="form-control" 
-                  id="content" 
-                  name="content"
-                  [(ngModel)]="content"
-                  required
-                  rows="10"
-                  placeholder="Express yourself freely..."></textarea>
-              </div>
-
-              <div class="row mb-4">
-                <div class="col-md-6">
-                  <label class="form-label fw-bold">How are you feeling?</label>
-                  <div class="d-flex flex-wrap gap-2">
-                    <div *ngFor="let moodOption of moods" class="form-check">
-                      <input 
-                        class="form-check-input" 
-                        type="radio" 
-                        name="mood" 
-                        id="mood-{{ moodOption.value }}"
-                        [(ngModel)]="mood" 
-                        [value]="moodOption.value">
-                      <label class="form-check-label d-flex align-items-center" for="mood-{{ moodOption.value }}">
-                        <span class="me-1">{{ moodOption.emoji }}</span> {{ moodOption.label }}
-                      </label>
-                    </div>
+                <label class="form-label">How are you feeling today?</label>
+                <div class="d-flex flex-wrap gap-3">
+                  <div *ngFor="let mood of moods" class="form-check">
+                    <input class="form-check-input" type="radio" placeholder="mood" 
+                           name="mood" [id]="'mood-' + mood.value" 
+                           [value]="mood.value" [(ngModel)]="entry.mood">
+                    <label class="form-check-label" [for]="'mood-' + mood.value">
+                      <i [class]="mood.icon + ' me-1'"></i> {{mood.label}}
+                    </label>
                   </div>
                 </div>
-                
-                <div class="col-md-6">
-                  <label for="tags" class="form-label fw-bold">Tags (comma separated)</label>
-                  <input 
-                    type="text" 
-                    class="form-control" 
-                    id="tags" 
-                    name="tags"
-                    [(ngModel)]="tags"
-                    placeholder="e.g. work, family, vacation">
-                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="content" class="form-label">Your Thoughts</label>
+                <textarea class="form-control" id="content" rows="10" 
+                          [(ngModel)]="entry.content" name="content" 
+                          placeholder="Write your thoughts here..." required></textarea>
               </div>
 
               <div class="d-flex gap-2 justify-content-end">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" routerLink="/dashboard">
+                <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">
                   Cancel
                 </button>
-                <button 
-                  type="submit" 
-                  class="btn btn-primary rounded-pill px-4"
-                  [disabled]="!diaryForm.form.valid || isLoading">
-                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                  {{ isLoading ? 'Saving...' : 'Save Entry' }}
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save me-2"></i>Save Entry
                 </button>
               </div>
             </form>

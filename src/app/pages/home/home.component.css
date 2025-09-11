@@ -1,17 +1,97 @@
+.home-container {
+  padding-top: 2rem;
+}
+
 .hero-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(245, 245, 220, 0.1) 100%);
+  padding: 4rem 0;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+.hero-image {
+  max-height: 400px;
+  filter: drop-shadow(0 10px 20px rgba(139, 69, 19, 0.2));
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.features-section {
+  background-color: #FFF8E7;
+}
+
+.feature-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(139, 69, 19, 0.15) !important;
 }
 
 .feature-icon {
-  width: 80px;
-  height: 80px;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.8rem;
 }
 
-.hover-lift {
+.recent-entries {
+  background: linear-gradient(to right, rgba(245, 245, 220, 0.5), rgba(205, 92, 92, 0.1));
+}
+
+.entry-card {
+  border: 1px solid rgba(139, 69, 19, 0.1);
+  border-radius: 8px;
   transition: all 0.3s ease;
 }
 
-.hover-lift:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+.entry-card:hover {
+  box-shadow: 0 5px 15px rgba(139, 69, 19, 0.1);
+  transform: translateY(-3px);
+}
+
+.entry-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cta-section {
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(245, 245, 220, 0.1) 100%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 2rem 0;
+    text-align: center;
+  }
+  
+  .display-3 {
+    font-size: 2.5rem;
+  }
+  
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
 }

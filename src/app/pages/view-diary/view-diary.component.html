@@ -1,71 +1,81 @@
 <div class="view-container py-5">
   <div class="container">
-    <div class="row mb-4">
-      <div class="col-12">
-        <h1 class="fw-bold">Your Diary Entries</h1>
-        <p class="text-muted">Reflect on your past thoughts and experiences</p>
-      </div>
-    </div>
-
-    <div class="row mb-4">
-      <div class="col-md-6 mb-3">
-        <div class="input-group">
-          <span class="input-group-text bg-white border-end-0">
-            <i class="fas fa-search text-muted"></i>
-          </span>
-          <input 
-            type="text" 
-            class="form-control border-start-0" 
-            placeholder="Search entries..." 
-            [(ngModel)]="searchTerm"
-            (input)="onSearchChange()">
-        </div>
-      </div>
-      
-      <div class="col-md-3 mb-3">
-        <select class="form-select" [(ngModel)]="selectedMood" (change)="onMoodChange()" aria-label="Sort By">
-          <option *ngFor="let mood of moods" [value]="mood.value">{{ mood.label }}</option>
-        </select>
-      </div>
-      
-      <div class="col-md-3 mb-3">
-        <select class="form-select" [(ngModel)]="sortBy" (change)="onSortChange()" aria-label="Sort By">
-          <option *ngFor="let option of sortOptions" [value]="option.value">{{ option.label }}</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="row" @stagger>
-      <div *ngIf="filteredEntries.length === 0" class="col-12 text-center py-5">
-        <i class="fas fa-journal-whills fa-3x text-muted mb-3"></i>
-        <p class="text-muted">No entries found. Try adjusting your search or write a new entry.</p>
-        <a routerLink="/write" class="btn btn-primary rounded-pill">Write New Entry</a>
+    <!-- List View -->
+    <div *ngIf="viewMode === 'list'">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Your Diary Entries</h2>
+        <button class="btn btn-primary" routerLink="/write-diary">
+          <i class="fas fa-plus me-2"></i>New Entry
+        </button>
       </div>
 
-      <div *ngFor="let entry of filteredEntries" class="col-lg-4 col-md-6 mb-4 stagger-item">
-        <div class="card h-100 border-0 shadow-sm entry-card">
-          <div class="card-body p-4">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-              <span class="badge bg-light text-dark fs-6">
-                {{ getMoodEmoji(entry.mood) }} {{ entry.mood }}
-              </span>
-              <span class="text-muted small">{{ entry.date | date:'MMM d, y' }}</span>
+      <div class="row">
+        <div class="col-lg-6 mb-4" *ngFor="let entry of entries">
+          <div class="entry-card card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h5 mb-0">{{entry.title}}</h3>
+                <span class="badge bg-secondary">
+                  <i [class]="getMoodIcon(entry.mood) + ' me-1'"></i>{{entry.mood}}
+                </span>
+              </div>
+              <p class="text-muted small">{{entry.date | date:'mediumDate'}}</p>
+              <p class="entry-preview">{{entry.content | slice:0:150}}...</p>
             </div>
-            
-            <h5 class="card-title fw-bold">{{ entry.title }}</h5>
-            <p class="card-text text-muted">{{ entry.content | slice:0:150 }}{{ entry.content.length > 150 ? '...' : '' }}</p>
-            
-            <div class="mb-3">
-              <span *ngFor="let tag of entry.tags" class="badge bg-secondary me-1 mb-1">{{ tag }}</span>
+            <div class="card-footer bg-transparent border-0 d-flex gap-2">
+              <button class="btn btn-sm btn-outline-primary" (click)="viewEntry(entry.id)">
+                <i class="fas fa-eye me-1"></i>View
+              </button>
+              <button class="btn btn-sm btn-outline-secondary" (click)="editEntry(entry)">
+                <i class="fas fa-edit me-1"></i>Edit
+              </button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteEntry(entry)">
+                <i class="fas fa-trash me-1"></i>Delete
+              </button>
             </div>
           </div>
-          <div class="card-footer bg-white border-0 pt-0 d-flex justify-content-between">
-            <button class="btn btn-sm btn-outline-primary rounded-pill" [routerLink]="['/write']" [queryParams]="{id: entry.id}">
-              <i class="fas fa-edit me-1"></i> Edit
-            </button>
-            <button class="btn btn-sm btn-outline-danger rounded-pill" (click)="deleteEntry(entry.id)">
-              <i class="fas fa-trash me-1"></i> Delete
-            </button>
+        </div>
+      </div>
+
+      <div *ngIf="entries.length === 0" class="text-center py-5">
+        <i class="fas fa-book-open fa-4x text-muted mb-3"></i>
+        <h3 class="text-muted">No entries yet</h3>
+        <p class="text-muted">Start writing your first diary entry</p>
+        <button class="btn btn-primary" routerLink="/write-diary">
+          <i class="fas fa-feather-alt me-2"></i>Write Your First Entry
+        </button>
+      </div>
+    </div>
+
+    <!-- Detail View -->
+    <div *ngIf="viewMode === 'detail' && selectedEntry" class="detail-view">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <button class="btn btn-outline-secondary" (click)="backToList()">
+          <i class="fas fa-arrow-left me-2"></i>Back to List
+        </button>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary" (click)="editEntry(selectedEntry)">
+            <i class="fas fa-edit me-2"></i>Edit
+          </button>
+          <button class="btn btn-outline-danger" (click)="deleteEntry(selectedEntry)">
+            <i class="fas fa-trash me-2"></i>Delete
+          </button>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">{{selectedEntry.title}}</h2>
+            <span class="badge bg-secondary fs-6">
+              <i [class]="getMoodIcon(selectedEntry.mood) + ' me-1'"></i>{{selectedEntry.mood}}
+            </span>
+          </div>
+          <p class="text-muted mb-4">{{selectedEntry.date | date:'fullDate'}}</p>
+          <div class="entry-content">
+            <p *ngFor="let paragraph of selectedEntry.content.split('\n')" class="mb-3">
+              {{paragraph}}
+            </p>
           </div>
         </div>
       </div>

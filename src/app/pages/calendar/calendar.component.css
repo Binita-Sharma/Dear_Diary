@@ -1,0 +1,95 @@
+.calendar-container {
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.03) 0%, rgba(245, 245, 220, 0.1) 100%);
+  min-height: calc(100vh - 80px);
+}
+
+.calendar-grid {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(139, 69, 19, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.calendar-row {
+  display: flex;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.calendar-row:last-child {
+  border-bottom: none;
+}
+
+.calendar-cell {
+  flex: 1;
+  min-height: 80px;
+  padding: 0.5rem;
+  border-right: 1px solid rgba(139, 69, 19, 0.1);
+  position: relative;
+}
+
+.calendar-cell:last-child {
+  border-right: none;
+}
+
+.weekday-header .calendar-cell {
+  background-color: rgba(139, 69, 19, 0.05);
+  font-weight: 600;
+  text-align: center;
+  padding: 0.75rem;
+  min-height: auto;
+}
+
+.day-cell {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.day-cell:hover {
+  background-color: rgba(139, 69, 19, 0.05);
+}
+
+.day-cell.current-month {
+  background-color: white;
+}
+
+.day-cell.not-current-month {
+  background-color: rgba(139, 69, 19, 0.03);
+  color: #999;
+}
+
+.day-cell.has-entry {
+  background-color: rgba(139, 69, 19, 0.08);
+}
+
+.day-number {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.entry-indicator {
+  position: absolute;
+  bottom: 0.25rem;
+  right: 0.25rem;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.legend-color.current-month {
+  background-color: white;
+  border: 1px solid rgba(139, 69, 19, 0.2);
+}
+
+.legend-color.has-entry {
+  background-color: rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.2);
+}
+
+.legend-color.not-current-month {
+  background-color: rgba(139, 69, 19, 0.03);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
