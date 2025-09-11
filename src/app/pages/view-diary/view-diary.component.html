@@ -1,81 +1,231 @@
-<div class="view-container py-5">
+<div class="diary-view-container py-5">
   <div class="container">
+    <!-- Diary Cover -->
+    <div class="diary-cover mb-4">
+      <div class="cover-content text-center py-4">
+        <h1 class="diary-title">My Diary Entries</h1>
+        <p class="diary-subtitle">Reflect on your thoughts and memories</p>
+      </div>
+    </div>
+
     <!-- List View -->
     <div *ngIf="viewMode === 'list'">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="mb-0">Your Diary Entries</h2>
-        <button class="btn btn-primary" routerLink="/write-diary">
-          <i class="fas fa-plus me-2"></i>New Entry
-        </button>
+      <div class="diary-paper shadow-lg mb-4">
+        <div class="paper-texture">
+          <div class="paper-content p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2 class="section-title mb-0">
+                <i class="fas fa-book-open me-2"></i>Your Journal
+              </h2>
+              <button class="btn btn-new-entry" routerLink="/write-diary">
+                <i class="fas fa-feather-alt me-2"></i>New Entry
+              </button>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <div class="search-box">
+                  <i class="fas fa-search search-icon"></i>
+                  <input type="text" class="search-input" placeholder="Search entries..." 
+                         [(ngModel)]="searchTerm" (input)="filterEntries()">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="filter-box">
+                  <select class="filter-select" [(ngModel)]="selectedMood" (change)="filterEntries()">
+                    <option value="">All Moods</option>
+                    <option *ngFor="let mood of moods" [value]="mood.value">{{mood.label}}</option>
+                  </select>
+                  <i class="fas fa-filter filter-icon"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="paper-corner paper-corner-tl"></div>
+            <div class="paper-corner paper-corner-tr"></div>
+            <div class="paper-corner paper-corner-bl"></div>
+            <div class="paper-corner paper-corner-br"></div>
+          </div>
+        </div>
       </div>
 
+      <!-- Entries Grid -->
       <div class="row">
-        <div class="col-lg-6 mb-4" *ngFor="let entry of entries">
-          <div class="entry-card card h-100">
-            <div class="card-body">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <h3 class="h5 mb-0">{{entry.title}}</h3>
-                <span class="badge bg-secondary">
-                  <i [class]="getMoodIcon(entry.mood) + ' me-1'"></i>{{entry.mood}}
-                </span>
+        <div class="col-lg-6 mb-4" *ngFor="let entry of filteredEntries">
+          <div class="diary-paper entry-card h-100">
+            <div class="paper-texture">
+              <div class="paper-content p-4">
+                <!-- Entry Header -->
+                <div class="entry-header mb-3">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <h3 class="entry-title">{{entry.title}}</h3>
+                    <span class="entry-mood" [class]="'mood-' + entry.mood">
+                      <i [class]="getMoodIcon(entry.mood)"></i>
+                    </span>
+                  </div>
+                  <div class="entry-date">
+                    <i class="fas fa-calendar-day me-2"></i>
+                    {{entry.date | date:'fullDate'}}
+                  </div>
+                </div>
+
+                <!-- Entry Preview -->
+                <div class="entry-preview">
+                  <p>{{entry.content | slice:0:120}}...</p>
+                </div>
+
+                <!-- Entry Footer -->
+                <div class="entry-footer mt-3 pt-3 border-top">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div class="entry-meta">
+                      <span class="entry-length">
+                        <i class="fas fa-file-alt me-1"></i>
+                        {{entry.content.length}} characters
+                      </span>
+                    </div>
+                    <div class="entry-actions">
+                      <button class="btn btn-entry-action view" (click)="viewEntry(entry.id)" title="View Entry">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="btn btn-entry-action edit" (click)="editEntry(entry)" title="Edit Entry">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn btn-entry-action delete" (click)="deleteEntry(entry)" title="Delete Entry">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <p class="text-muted small">{{entry.date | date:'mediumDate'}}</p>
-              <p class="entry-preview">{{entry.content | slice:0:150}}...</p>
-            </div>
-            <div class="card-footer bg-transparent border-0 d-flex gap-2">
-              <button class="btn btn-sm btn-outline-primary" (click)="viewEntry(entry.id)">
-                <i class="fas fa-eye me-1"></i>View
-              </button>
-              <button class="btn btn-sm btn-outline-secondary" (click)="editEntry(entry)">
-                <i class="fas fa-edit me-1"></i>Edit
-              </button>
-              <button class="btn btn-sm btn-outline-danger" (click)="deleteEntry(entry)">
-                <i class="fas fa-trash me-1"></i>Delete
-              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <div *ngIf="entries.length === 0" class="text-center py-5">
-        <i class="fas fa-book-open fa-4x text-muted mb-3"></i>
-        <h3 class="text-muted">No entries yet</h3>
-        <p class="text-muted">Start writing your first diary entry</p>
-        <button class="btn btn-primary" routerLink="/write-diary">
-          <i class="fas fa-feather-alt me-2"></i>Write Your First Entry
-        </button>
+      <!-- Empty State -->
+      <div *ngIf="filteredEntries.length === 0" class="diary-paper shadow-lg">
+        <div class="paper-texture">
+          <div class="paper-content p-5 text-center">
+            <i class="fas fa-book-open fa-4x text-muted mb-4"></i>
+            <h3 class="text-muted mb-3">No entries found</h3>
+            <p class="text-muted mb-4" *ngIf="searchTerm || selectedMood">
+              Try adjusting your search or filter to find what you're looking for.
+            </p>
+            <p class="text-muted mb-4" *ngIf="!searchTerm && !selectedMood">
+              Your diary is waiting for your first entry. Start documenting your journey today.
+            </p>
+            <button class="btn btn-new-entry" routerLink="/write-diary">
+              <i class="fas fa-feather-alt me-2"></i>Write Your First Entry
+            </button>
+
+            <!-- Decorative Elements -->
+            <div class="paper-corner paper-corner-tl"></div>
+            <div class="paper-corner paper-corner-tr"></div>
+            <div class="paper-corner paper-corner-bl"></div>
+            <div class="paper-corner paper-corner-br"></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- Detail View -->
     <div *ngIf="viewMode === 'detail' && selectedEntry" class="detail-view">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <button class="btn btn-outline-secondary" (click)="backToList()">
-          <i class="fas fa-arrow-left me-2"></i>Back to List
-        </button>
-        <div class="d-flex gap-2">
-          <button class="btn btn-outline-secondary" (click)="editEntry(selectedEntry)">
-            <i class="fas fa-edit me-2"></i>Edit
-          </button>
-          <button class="btn btn-outline-danger" (click)="deleteEntry(selectedEntry)">
-            <i class="fas fa-trash me-2"></i>Delete
-          </button>
-        </div>
-      </div>
+      <div class="diary-paper shadow-lg">
+        <div class="paper-texture">
+          <div class="paper-content p-4 p-md-5">
+            <!-- Detail Header -->
+            <div class="detail-header mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <button class="btn btn-back" (click)="backToList()">
+                  <i class="fas fa-arrow-left me-2"></i>Back to Journal
+                </button>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-detail-action edit" (click)="editEntry(selectedEntry)">
+                    <i class="fas fa-edit me-2"></i>Edit
+                  </button>
+                  <button class="btn btn-detail-action delete" (click)="deleteEntry(selectedEntry)">
+                    <i class="fas fa-trash me-2"></i>Delete
+                  </button>
+                </div>
+              </div>
+              
+              <div class="divider"></div>
+            </div>
 
-      <div class="card shadow-sm">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="mb-0">{{selectedEntry.title}}</h2>
-            <span class="badge bg-secondary fs-6">
-              <i [class]="getMoodIcon(selectedEntry.mood) + ' me-1'"></i>{{selectedEntry.mood}}
-            </span>
-          </div>
-          <p class="text-muted mb-4">{{selectedEntry.date | date:'fullDate'}}</p>
-          <div class="entry-content">
-            <p *ngFor="let paragraph of selectedEntry.content.split('\n')" class="mb-3">
-              {{paragraph}}
-            </p>
+            <!-- Entry Content -->
+            <div class="entry-detail-content">
+              <div class="entry-detail-header mb-4">
+                <div class="d-flex justify-content-between align-items-start">
+                  <h2 class="entry-detail-title">{{selectedEntry.title}}</h2>
+                  <span class="entry-detail-mood" [class]="'mood-' + selectedEntry.mood">
+                    <i [class]="getMoodIcon(selectedEntry.mood) + ' me-2'"></i>
+                    {{selectedEntry.mood}}
+                  </span>
+                </div>
+                
+                <div class="entry-detail-meta">
+                  <div class="entry-detail-date">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    {{selectedEntry.date | date:'fullDate'}}
+                  </div>
+                  <div class="entry-detail-length">
+                    <i class="fas fa-file-alt me-2"></i>
+                    {{selectedEntry.content.length}} characters
+                  </div>
+                </div>
+              </div>
+
+              <div class="entry-detail-text">
+                <div *ngFor="let paragraph of selectedEntry.content.split('\n')" class="entry-paragraph">
+                  {{paragraph}}
+                </div>
+              </div>
+            </div>
+
+            <!-- Entry Footer -->
+            <div class="entry-detail-footer mt-5 pt-4 border-top">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="entry-stats">
+                    <h6 class="stats-title">
+                      <i class="fas fa-chart-bar me-2"></i>Entry Statistics
+                    </h6>
+                    <div class="stats-grid">
+                      <div class="stat-item">
+                        <span class="stat-label">Words</span>
+                        <span class="stat-value">{{countWords(selectedEntry.content)}}</span>
+                      </div>
+                      <div class="stat-item">
+                        <span class="stat-label">Characters</span>
+                        <span class="stat-value">{{selectedEntry.content.length}}</span>
+                      </div>
+                      <div class="stat-item">
+                        <span class="stat-label">Paragraphs</span>
+                        <span class="stat-value">{{selectedEntry.content.split('\n').length}}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="entry-actions-bottom">
+                    <button class="btn btn-detail-action share" (click)="shareEntry(selectedEntry)">
+                      <i class="fas fa-share-alt me-2"></i>Share
+                    </button>
+                    <button class="btn btn-detail-action print" (click)="printEntry(selectedEntry)">
+                      <i class="fas fa-print me-2"></i>Print
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="paper-corner paper-corner-tl"></div>
+            <div class="paper-corner paper-corner-tr"></div>
+            <div class="paper-corner paper-corner-bl"></div>
+            <div class="paper-corner paper-corner-br"></div>
           </div>
         </div>
       </div>

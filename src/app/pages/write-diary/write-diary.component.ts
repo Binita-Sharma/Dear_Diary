@@ -15,7 +15,7 @@ export class WriteDiaryComponent implements OnInit {
     title: '',
     content: '',
     mood: 'neutral',
-    date: new Date()
+    weather: ''
   };
   
   moods = [
@@ -26,6 +26,18 @@ export class WriteDiaryComponent implements OnInit {
     { value: 'thoughtful', label: 'Thoughtful', icon: 'fas fa-thinking' },
     { value: 'neutral', label: 'Neutral', icon: 'fas fa-meh' }
   ];
+
+  weatherOptions = [
+    { value: 'sunny', label: 'Sunny', icon: 'fas fa-sun' },
+    { value: 'cloudy', label: 'Cloudy', icon: 'fas fa-cloud' },
+    { value: 'rainy', label: 'Rainy', icon: 'fas fa-cloud-rain' },
+    { value: 'stormy', label: 'Stormy', icon: 'fas fa-bolt' },
+    { value: 'snowy', label: 'Snowy', icon: 'fas fa-snowflake' },
+    { value: 'windy', label: 'Windy', icon: 'fas fa-wind' }
+  ];
+
+  showWeather = false;
+  today = new Date();
 
   constructor(private router: Router) {}
 
@@ -39,6 +51,24 @@ export class WriteDiaryComponent implements OnInit {
   }
 
   onCancel() {
-    this.router.navigate(['/home']);
+    if (this.entry.title || this.entry.content) {
+      if (confirm('Are you sure you want to cancel? Your changes will be lost.')) {
+        this.router.navigate(['/home']);
+      }
+    } else {
+      this.router.navigate(['/home']);
+    }
+  }
+
+  toggleWeather() {
+    this.showWeather = !this.showWeather;
+    if (!this.showWeather) {
+      this.entry.weather = '';
+    }
+  }
+
+  getLineNumbers(): number[] {
+    const lineCount = this.entry.content ? this.entry.content.split('\n').length : 1;
+    return Array.from({ length: lineCount }, (_, i) => i + 1);
   }
 }

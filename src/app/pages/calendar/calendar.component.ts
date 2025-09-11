@@ -1,41 +1,45 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 interface CalendarDay {
   date: Date;
   isCurrentMonth: boolean;
   hasEntry: boolean;
   entryCount: number;
+  weather?: string;
+  mood?: string;
 }
 
 @Component({
   selector: 'app-calendar',
   standalone: true,
+  imports: [CommonModule,FormsModule,RouterModule],
   templateUrl: './calendar.component.html',
   styleUrls: ['./calendar.component.css']
 })
 export class CalendarComponent implements OnInit {
   currentDate: Date = new Date();
+  today: Date = new Date();
   days: CalendarDay[] = [];
   monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
                 'July', 'August', 'September', 'October', 'November', 'December'];
   weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   // Mock data for demonstration
-  entriesByDate: {[key: string]: number} = {
-    '2023-10-15': 1,
-    '2023-10-18': 2,
-    '2023-10-22': 1,
-    '2023-10-25': 3,
-    '2023-10-28': 1,
-    '2023-11-02': 1,
-    '2023-11-05': 2,
-    '2023-11-08': 1
+  entriesByDate: {[key: string]: any} = {
+    '2023-10-15': { count: 1, weather: 'sunny', mood: 'happy' },
+    '2023-10-18': { count: 2, weather: 'cloudy', mood: 'thoughtful' },
+    '2023-10-22': { count: 1, weather: 'rainy', mood: 'sad' },
+    '2023-10-25': { count: 3, weather: 'sunny', mood: 'excited' },
+    '2023-10-28': { count: 1, weather: 'windy', mood: 'tired' },
+    '2023-11-02': { count: 1, weather: 'cloudy', mood: 'neutral' },
+    '2023-11-05': { count: 2, weather: 'sunny', mood: 'happy' },
+    '2023-11-08': { count: 1, weather: 'rainy', mood: 'thoughtful' }
   };
 
-  constructor() {}
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.generateCalendar();
@@ -77,13 +81,15 @@ export class CalendarComponent implements OnInit {
     for (let i = 1; i <= lastDay.getDate(); i++) {
       const date = new Date(year, month, i);
       const dateString = this.formatDate(date);
-      const entryCount = this.entriesByDate[dateString] || 0;
+      const entryData = this.entriesByDate[dateString] || { count: 0 };
       
       this.days.push({
         date: new Date(date),
         isCurrentMonth: true,
-        hasEntry: entryCount > 0,
-        entryCount: entryCount
+        hasEntry: entryData.count > 0,
+        entryCount: entryData.count,
+        weather: entryData.weather,
+        mood: entryData.mood
       });
     }
     
@@ -120,5 +126,58 @@ export class CalendarComponent implements OnInit {
 
   getMonthYearString(): string {
     return `${this.monthNames[this.currentDate.getMonth()]} ${this.currentDate.getFullYear()}`;
+  }
+
+  getWeeks(): CalendarDay[][] {
+    const weeks: CalendarDay[][] = [];
+    for (let i = 0; i < this.days.length; i += 7) {
+      weeks.push(this.days.slice(i, i + 7));
+    }
+    return weeks;
+  }
+
+  isToday(date: Date): boolean {
+    return date.toDateString() === this.today.toDateString();
+  }
+
+  onDayClick(day: CalendarDay): void {
+    if (day.hasEntry) {
+      // Navigate to view entries for this day
+      this.router.navigate(['/view-diary'], { 
+        queryParams: { date: this.formatDate(day.date) } 
+      });
+    } else if (day.isCurrentMonth) {
+      // Navigate to write new entry with this date pre-filled
+      this.router.navigate(['/write-diary'], { 
+        queryParams: { date: this.formatDate(day.date) } 
+      });
+    }
+  }
+
+  getEntryDots(count: number): number[] {
+    return Array.from({ length: Math.min(count, 5) }, (_, i) => i + 1);
+  }
+
+  getWeatherIcon(weather: string): string {
+    const weatherIcons: {[key: string]: string} = {
+      'sunny': 'sun',
+      'cloudy': 'cloud',
+      'rainy': 'cloud-rain',
+      'stormy': 'bolt',
+      'snowy': 'snowflake',
+      'windy': 'wind'
+    };
+    return weatherIcons[weather] || 'sun';
+  }
+
+  getCurrentMonthEntries(): number {
+    return this.days
+      .filter(day => day.isCurrentMonth && day.hasEntry)
+      .reduce((total, day) => total + day.entryCount, 0);
+  }
+
+  getCurrentStreak(): number {
+    // Simple mock implementation - in real app, calculate based on actual entry dates
+    return 5;
   }
 }

@@ -1,55 +1,119 @@
-<div class="write-container py-5">
+<div class="diary-write-container py-5">
   <div class="container">
     <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-          <h2 class="mb-0">Write New Entry</h2>
-          <button class="btn btn-outline-secondary" routerLink="/view-diary">
-            <i class="fas fa-arrow-left me-2"></i>Back to Entries
-          </button>
+      <div class="col-lg-10 col-xl-9">
+        <!-- Diary Cover -->
+        <div class="diary-cover mb-4">
+          <div class="cover-content text-center py-4">
+            <h1 class="diary-title">My Autumn Journal</h1>
+            <p class="diary-subtitle">Capture your thoughts and memories</p>
+          </div>
         </div>
 
-        <div class="card shadow-sm">
-          <div class="card-body p-4">
-            <form (ngSubmit)="onSubmit()">
-              <div class="mb-4">
-                <label for="title" class="form-label">Title</label>
-                <input type="text" class="form-control" id="title" 
-                       [(ngModel)]="entry.title" name="title" 
-                       placeholder="Give your entry a title" required>
-              </div>
-
-              <div class="mb-4">
-                <label class="form-label">How are you feeling today?</label>
-                <div class="d-flex flex-wrap gap-3">
-                  <div *ngFor="let mood of moods" class="form-check">
-                    <input class="form-check-input" type="radio" placeholder="mood" 
-                           name="mood" [id]="'mood-' + mood.value" 
-                           [value]="mood.value" [(ngModel)]="entry.mood">
-                    <label class="form-check-label" [for]="'mood-' + mood.value">
-                      <i [class]="mood.icon + ' me-1'"></i> {{mood.label}}
-                    </label>
+        <!-- Diary Paper -->
+        <div class="diary-paper shadow-lg">
+          <div class="paper-texture">
+            <div class="paper-content p-4 p-md-5">
+              
+              <!-- Diary Header -->
+              <div class="diary-header mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h2 class="entry-title mb-0">New Entry</h2>
+                  <div class="date-display">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    {{ today | date:'fullDate' }}
                   </div>
                 </div>
+                <div class="divider"></div>
               </div>
 
-              <div class="mb-4">
-                <label for="content" class="form-label">Your Thoughts</label>
-                <textarea class="form-control" id="content" rows="10" 
-                          [(ngModel)]="entry.content" name="content" 
-                          placeholder="Write your thoughts here..." required></textarea>
-              </div>
+              <!-- Diary Form -->
+              <form (ngSubmit)="onSubmit()">
+                <!-- Title Input -->
+                <div class="mb-4">
+                  <label for="title" class="form-label diary-label">Title</label>
+                  <input type="text" class="form-control diary-input" id="title" 
+                         [(ngModel)]="entry.title" name="title" 
+                         placeholder="What would you like to title this entry?">
+                </div>
 
-              <div class="d-flex gap-2 justify-content-end">
-                <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">
-                  Cancel
-                </button>
-                <button type="submit" class="btn btn-primary">
-                  <i class="fas fa-save me-2"></i>Save Entry
-                </button>
-              </div>
-            </form>
+                <!-- Mood Selection -->
+                <div class="mb-4">
+                  <label class="form-label diary-label">Today's Mood</label>
+                  <div class="mood-selector d-flex flex-wrap gap-2">
+                    <div *ngFor="let mood of moods" class="mood-option">
+                      <input type="radio" class="btn-check" placeholder="mood"
+                             name="mood" [id]="'mood-' + mood.value" 
+                             [value]="mood.value" [(ngModel)]="entry.mood">
+                      <label class="btn btn-mood" [for]="'mood-' + mood.value">
+                        <i [class]="mood.icon + ' fa-lg me-2'"></i>{{mood.label}}
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Content Textarea -->
+                <div class="mb-4">
+                  <label for="content" class="form-label diary-label">My Thoughts</label>
+                  <div class="diary-textarea-container">
+                    <textarea class="form-control diary-textarea" id="content" rows="12" 
+                              [(ngModel)]="entry.content" name="content" 
+                              placeholder="Dear Diary..."></textarea>
+                    <div class="line-numbers">
+                      <span *ngFor="let line of getLineNumbers()">{{line}}</span>
+                    </div>
+                  </div>
+                  <div class="character-count mt-2 text-end">
+                    {{ entry.content ? entry.content.length : 0 }} characters
+                  </div>
+                </div>
+
+                <!-- Weather Option -->
+                <div class="mb-4" *ngIf="showWeather">
+                  <label class="form-label diary-label">Today's Weather</label>
+                  <div class="weather-selector d-flex flex-wrap gap-2">
+                    <div *ngFor="let weather of weatherOptions" class="weather-option">
+                      <input type="radio" class="btn-check" placeholder="weather"
+                             name="weather" [id]="'weather-' + weather.value" 
+                             [value]="weather.value" [(ngModel)]="entry.weather">
+                      <label class="btn btn-weather" [for]="'weather-' + weather.value">
+                        <i [class]="weather.icon + ' me-1'"></i>{{weather.label}}
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="diary-actions d-flex gap-2 justify-content-between mt-5 pt-3 border-top">
+                  <button type="button" class="btn btn-diary-secondary" (click)="onCancel()">
+                    <i class="fas fa-times me-2"></i>Cancel
+                  </button>
+                  
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-diary-outline" (click)="toggleWeather()">
+                      <i class="fas fa-cloud-sun me-2"></i>{{showWeather ? 'Hide Weather' : 'Add Weather'}}
+                    </button>
+                    <button type="submit" class="btn btn-diary-primary">
+                      <i class="fas fa-feather-alt me-2"></i>Save Entry
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Decorative Elements -->
+              <div class="paper-corner paper-corner-tl"></div>
+              <div class="paper-corner paper-corner-tr"></div>
+              <div class="paper-corner paper-corner-bl"></div>
+              <div class="paper-corner paper-corner-br"></div>
+            </div>
           </div>
+        </div>
+
+        <!-- Back to Entries Link -->
+        <div class="text-center mt-4">
+          <a routerLink="/view-diary" class="back-link">
+            <i class="fas fa-book-open me-2"></i>View All Entries
+          </a>
         </div>
       </div>
     </div>
