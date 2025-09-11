@@ -1,5 +1,5 @@
 #live demo: 
-velvety-gaufre-475609.netlify.app
+
 https://autumn-dear-diary.netlify.app
 
 
@@ -62,18 +62,3 @@ Copy code
 ng serve
 Open your browser and visit:
 👉 http://localhost:4200/
-
-📸 Screenshots
-
-<img width="962" height="724" alt="Screenshot 2025-09-12 014101" src="https://github.com/user-attachments/assets/088b070c-6692-4b32-a181-c37ce542aa0d" />
-
-<img width="1919" height="873" alt="Screenshot 2025-09-12 013811" src="https://github.com/user-attachments/assets/dc090f6b-1887-425b-9468-8870bd7174df" />
-
-<img width="1203" height="781" alt="Screenshot 2025-09-12 013903" src="https://github.com/user-attachments/assets/4f8bcfa1-1c64-46
-
-<img width="1638" height="801" alt="Screenshot 2025-09-12 014018" src="https://github.com/user-attachments/assets/73313ba0-0d5b-4e4e-b6df-2f8e7426bb23" />
-c1-b1f6-d4c6b366c71d" />
-
-<img width="1397" height="787" alt="Screenshot 2025-09-12 014037" src="https://github.com/user-attachments/assets/093f0d72-d5db-4885-b118-0b6c0f28657a" />
-
-<img width="1702" height="773" alt="Screenshot 2025-09-12 014050" src="https://github.com/user-attachments/assets/09ccff0b-c146-46da-9905-8aec2871b7ca" />
